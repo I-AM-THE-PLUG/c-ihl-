@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | City Institute of Higher Learning | Institut Supérieur de la Ville</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables - Same as other pages */
+        :root {
+            --bg-start: #F9EDE4;
+            --bg-mid: #E7B7A5;
+            --bg-end: #C25A47;
+            --accent: #D67A63;
+            --nav-height: 72px;
+            --card-radius: 14px;
+            --glass: rgba(255,255,255,0.2);
+            --max-width: 1200px;
+            --text-dark: #0A1A2A;
+            --green-dark: #0F3D2E;
+            --section-spacing: 80px;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --shadow: 0 10px 30px rgba(166, 92, 74, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg-start);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 92%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 5px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background: var(--white);
+            color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(166, 92, 74, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--bg-end));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--green-dark), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .apply-btn {
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(214, 122, 99, 0.3);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214, 122, 99, 0.4);
+        }
+
+        /* About Hero */
+        .about-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 100%);
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 60px;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--green-dark), var(--bg-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+
+        /* About Tabs Navigation */
+        .about-tabs {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            padding: 20px;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: calc(var(--nav-height) + 20px);
+            z-index: 99;
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .about-tab {
+            padding: 14px 32px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-tab:hover,
+        .about-tab.active {
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .about-tab i {
+            font-size: 1.1rem;
+        }
+
+        /* About Content Sections */
+        .about-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .about-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            border-radius: 2px;
+        }
+
+        /* Overview Section */
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .story-text h3 {
+            font-size: 2rem;
+            color: var(--green-dark);
+            margin-bottom: 25px;
+        }
+
+        .story-image {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Mission & Values */
+        .mission-section {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            padding: 60px;
+            margin-bottom: 80px;
+            box-shadow: var(--shadow);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .mission-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(214, 122, 99, 0.05);
+            border-radius: var(--card-radius);
+            transition: var(--transition);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            background: rgba(214, 122, 99, 0.1);
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), var(--bg-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--card-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            position: relative;
+            padding: 60px 0;
+            margin-bottom: 80px;
+        }
+
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent), var(--bg-end));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            width: 45%;
+            padding: 30px;
+            background: var(--white);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-year {
+            position: absolute;
+            top: -20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--bg-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -80px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -80px;
+        }
+
+        /* Team Preview */
+        .team-preview {
+            margin-bottom: 80px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image {
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 5px;
+        }
+
+        .team-role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .team-email {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        /* Partnerships Grid */
+        .partnerships-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .partner-card {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .partner-logo {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .partner-logo img {
+            max-height: 100%;
+            max-width: 100%;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .partner-card:hover .partner-logo img {
+            filter: grayscale(0);
+        }
+
+        /* Career Opportunities */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .career-card {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            padding: 35px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .career-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .career-category {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10, 26, 42, 0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(214, 122, 99, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(214, 122, 99, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--green-dark);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(214, 122, 99, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--green-dark);
+            color: white;
+            padding-top: 70px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--bg-mid);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 25px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* Language Content */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .about-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .timeline-section::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+            
+            .timeline-year {
+                left: -80px !important;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .tabs-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-tab {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .mission-section {
+                padding: 40px 30px;
+            }
+            
+            .team-grid,
+            .gallery-grid,
+            .partnerships-grid,
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lang-toggle {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 60px);
+                left: 60px !important;
+                padding: 20px;
+            }
+            
+            .timeline-year {
+                width: 50px;
+                height: 50px;
+                left: -65px !important;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" id="langEn">EN</button>
+        <button class="lang-btn" id="langFr">FR</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">CityIHL</div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" data-en="Home" data-fr="Accueil">Home</a></li>
+                <li><a href="about.html" class="active" data-en="About" data-fr="À propos">About</a></li>
+                <li><a href="programs.html" data-en="Programs" data-fr="Programmes">Programs</a></li>
+                <li><a href="#" data-en="Research" data-fr="Recherche">Research</a></li>
+                <li><a href="#" data-en="Events" data-fr="Événements">Events</a></li>
+                <li><a href="#" data-en="Contact" data-fr="Contact">Contact</a></li>
+                <li><button class="apply-btn" data-en="Apply Now" data-fr="Postuler">Apply Now</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 data-en="About City Institute of Higher Learning" data-fr="À propos de l'Institut Supérieur de la Ville">About City Institute of Higher Learning</h1>
+            <p class="lang-content active">
+                At City Institute of Higher Learning (C-IHL), we pride ourselves on fostering an environment of academic excellence and innovation. Established in 2013, C-IHL has quickly become a beacon of learning in Moncton, embracing both local and those studying virtually from abroad.
+            </p>
+            <p class="lang-content">
+                À l'Institut Supérieur de la Ville (C-IHL), nous sommes fiers de favoriser un environnement d'excellence académique et d'innovation. Fondé en 2013, C-IHL est rapidement devenu un phare d'apprentissage à Moncton, accueillant à la fois les étudiants locaux et ceux étudiant virtuellement de l'étranger.
+            </p>
+        </div>
+    </section>
+
+    <!-- About Tabs Navigation -->
+    <div class="about-tabs">
+        <div class="container">
+            <div class="tabs-container">
+                <button class="about-tab active" data-tab="overview">
+                    <i class="fas fa-university"></i>
+                    <span data-en="Overview" data-fr="Aperçu">Overview</span>
+                </button>
+                <button class="about-tab" data-tab="partnerships">
+                    <i class="fas fa-handshake"></i>
+                    <span data-en="Partnerships" data-fr="Partenariats">Partnerships</span>
+                </button>
+                <button class="about-tab" data-tab="personnel">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Personnel" data-fr="Personnel">Personnel</span>
+                </button>
+                <button class="about-tab" data-tab="career">
+                    <i class="fas fa-briefcase"></i>
+                    <span data-en="Career" data-fr="Carrière">Career</span>
+                </button>
+                <button class="about-tab" data-tab="gallery">
+                    <i class="fas fa-images"></i>
+                    <span data-en="School Gallery" data-fr="Galerie de l'École">School Gallery</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Content Sections -->
+    <div class="container">
+        <!-- Overview Section -->
+        <section class="about-section active" id="overview">
+            <div class="section-header">
+                <h2 data-en="Our Story" data-fr="Notre Histoire">Our Story</h2>
+            </div>
+
+            <div class="story-content">
+                <div class="story-text">
+                    <h3 data-en="City Institute of Higher Learning (C-IHL)" data-fr="Institut Supérieur de la Ville (C-IHL)">City Institute of Higher Learning (C-IHL)</h3>
+                    <p class="lang-content active">
+                        City Institute of Higher Learning (C-IHL) is an advanced research-focused education institute in New Brunswick, Canada, that serves the needs of the research community and businesses. C-IHL is part of the Institute of International Education Canada (IEC) Inc., founded in 2013.
+                    </p>
+                    <p class="lang-content">
+                        L'Institut Supérieur de la Ville (C-IHL) est un institut d'éducation axé sur la recherche avancée au Nouveau-Brunswick, Canada, qui répond aux besoins de la communauté de recherche et des entreprises. C-IHL fait partie de l'Institute of International Education Canada (IEC) Inc., fondé en 2013.
+                    </p>
+                    <p class="lang-content active">
+                        The Institute is a significant place for scholarly research and business consultancy covering contemporary global issues. C-IHL focuses primarily on advanced research and management learning. We aim to produce graduates who are equipped with exceptional skills to serve local and international development needs.
+                    </p>
+                    <p class="lang-content">
+                        L'Institut est un lieu important pour la recherche universitaire et le conseil en entreprise couvrant les problèmes mondiaux contemporains. C-IHL se concentre principalement sur la recherche avancée et l'apprentissage en gestion. Nous visons à former des diplômés dotés de compétences exceptionnelles pour répondre aux besoins de développement locaux et internationaux.
+                    </p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="C-IHL Campus">
+                </div>
+            </div>
+
+            <!-- Mission & Values -->
+            <div class="mission-section">
+                <div class="section-header">
+                    <h2 data-en="Our Mission, Vision & Values" data-fr="Notre Mission, Vision & Valeurs">Our Mission, Vision & Values</h2>
+                </div>
+
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 data-en="Our Mission" data-fr="Notre Mission">Our Mission</h3>
+                        <p class="lang-content active">
+                            To serve our diverse and dynamic community by providing high-quality educational programs that combine rigorous academic standards with real-world experience. We aim to nurture and develop the leaders of tomorrow.
+                        </p>
+                        <p class="lang-content">
+                            Servir notre communauté diversifiée et dynamique en fournissant des programmes éducatifs de haute qualité qui combinent des normes académiques rigoureuses avec une expérience pratique. Nous visons à nourrir et développer les leaders de demain.
+                        </p>
+                    </div>
+
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 data-en="Our Vision" data-fr="Notre Vision">Our Vision</h3>
+                        <p class="lang-content active">
+                            To be recognized as a leader in global education, known for our commitment to student success, research excellence, and community engagement.
+                        </p>
+                        <p class="lang-content">
+                            Être reconnu comme un leader dans l'éducation mondiale, connu pour notre engagement envers la réussite des étudiants, l'excellence en recherche et l'engagement communautaire.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">✓</div>
+                        <h3 data-en="Integrity" data-fr="Intégrité">Integrity</h3>
+                        <p class="lang-content active">Upholding the highest standards of honesty and ethical behavior.</p>
+                        <p class="lang-content">Maintenir les normes les plus élevées d'honnêteté et de comportement éthique.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">💡</div>
+                        <h3 data-en="Innovation" data-fr="Innovation">Innovation</h3>
+                        <p class="lang-content active">Encouraging creativity and innovation in all our endeavors.</p>
+                        <p class="lang-content">Encourager la créativité et l'innovation dans toutes nos entreprises.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">🌍</div>
+                        <h3 data-en="Inclusivity" data-fr="Inclusivité">Inclusivity</h3>
+                        <p class="lang-content active">Embracing diversity and ensuring equal opportunities for all.</p>
+                        <p class="lang-content">Accueillir la diversité et assurer des opportunités égales pour tous.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">⭐</div>
+                        <h3 data-en="Excellence" data-fr="Excellence">Excellence</h3>
+                        <p class="lang-content active">Striving for excellence in every aspect of our operations.</p>
+                        <p class="lang-content">Viser l'excellence dans tous les aspects de nos opérations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <div class="section-header">
+                    <h2 data-en="Institute Timeline" data-fr="Chronologie de l'Institut">Institute Timeline</h2>
+                    <p class="lang-content active">Each phase of our history reflects our ongoing commitment to adapt and respond to the educational needs and aspirations of our community.</p>
+                    <p class="lang-content">Chaque phase de notre histoire reflète notre engagement continu à nous adapter et à répondre aux besoins et aspirations éducatives de notre communauté.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2013</div>
+                    <h3 data-en="Company Established" data-fr="Entreprise Créée">Company Established</h3>
+                    <h4 data-en="Institute of Chinese & Asian Research (ICAR)" data-fr="Institut de Recherche Chinoise et Asiatique (ICAR)">Institute of Chinese & Asian Research (ICAR)</h4>
+                    <p class="lang-content active">In the early years, our journey began as the Institute of Chinese & Asian Research (ICAR), a hub dedicated to enhancing understanding and collaboration through focused research on Chinese and Asian studies.</p>
+                    <p class="lang-content">Dans les premières années, notre voyage a commencé sous le nom d'Institut de Recherche Chinoise et Asiatique (ICAR), un centre dédié à l'amélioration de la compréhension et de la collaboration grâce à une recherche ciblée sur les études chinoises et asiatiques.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <h3 data-en="Institute of International Education Canada (IEC)" data-fr="Institut d'Éducation Internationale Canada (IEC)">Institute of International Education Canada (IEC)</h3>
+                    <h4 data-en="Expanding Global Horizons" data-fr="Élargir les Horizons Mondiaux">Expanding Global Horizons</h4>
+                    <p class="lang-content active">As our scope expanded and our mission evolved to include a broader global perspective, we transitioned to the Institute of International Education Canada (IEC). This name change reflected our growing emphasis on offering a diverse range of international educational programs.</p>
+                    <p class="lang-content">Alors que notre portée s'élargissait et que notre mission évoluait pour inclure une perspective mondiale plus large, nous sommes passés à l'Institut d'Éducation Internationale Canada (IEC). Ce changement de nom reflétait notre accent croissant sur l'offre d'une gamme diversifiée de programmes éducatifs internationaux.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <h3 data-en="City Institute of Higher Learning (C-IHL)" data-fr="Institut Supérieur de la Ville (C-IHL)">City Institute of Higher Learning (C-IHL)</h3>
+                    <h4 data-en="A New Era in Education" data-fr="Une Nouvelle Ère dans l'Éducation">A New Era in Education</h4>
+                    <p class="lang-content active">In 2024, we embraced a new identity as the City Institute of Higher Learning (C-IHL), signifying a comprehensive approach to higher education that merges research, practical knowledge, and innovative learning strategies.</p>
+                    <p class="lang-content">En 2024, nous avons adopté une nouvelle identité en tant qu'Institut Supérieur de la Ville (C-IHL), signifiant une approche complète de l'enseignement supérieur qui fusionne la recherche, les connaissances pratiques et les stratégies d'apprentissage innovantes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partnerships Section -->
+        <section class="about-section" id="partnerships">
+            <div class="section-header">
+                <h2 data-en="Our Partnerships" data-fr="Nos Partenariats">Our Partnerships</h2>
+                <p class="lang-content active">Collaborating with leading institutions and organizations worldwide to advance education and research.</p>
+                <p class="lang-content">Collaborer avec des institutions et organisations de premier plan dans le monde entier pour faire progresser l'éducation et la recherche.</p>
+            </div>
+
+            <div class="partnerships-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <!-- Replace with actual partner logo -->
+                        <div style="font-size: 2.5rem; color: var(--green-dark);">🏛️</div>
+                    </div>
+                    <h3 data-en="Academic Partners" data-fr="Partenaires Académiques">Academic Partners</h3>
+                    <p class="lang-content active">Collaborating with universities and research institutions globally to exchange knowledge, faculty, and students.</p>
+                    <p class="lang-content">Collaborer avec des universités et des institutions de recherche dans le monde entier pour échanger des connaissances, du personnel et des étudiants.</p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <!-- Replace with actual partner logo -->
+                        <div style="font-size: 2.5rem; color: var(--green-dark);">🏢</div>
+                    </div>
+                    <h3 data-en="Industry Partners" data-fr="Partenaires Industriels">Industry Partners</h3>
+                    <p class="lang-content active">Working with leading companies to ensure our curriculum remains relevant and provides real-world experience.</p>
+                    <p class="lang-content">Travailler avec des entreprises de premier plan pour garantir que notre programme reste pertinent et offre une expérience pratique.</p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <!-- Replace with actual partner logo -->
+                        <div style="font-size: 2.5rem; color: var(--green-dark);">🌍</div>
+                    </div>
+                    <h3 data-en="International Organizations" data-fr="Organisations Internationales">International Organizations</h3>
+                    <p class="lang-content active">Partnering with global organizations to address worldwide challenges through education and research.</p>
+                    <p class="lang-content">S'associer avec des organisations mondiales pour relever les défis mondiaux par l'éducation et la recherche.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="partnerships.html" class="btn-primary" data-en="View All Partnerships" data-fr="Voir Tous les Partenariats">View All Partnerships</a>
+            </div>
+        </section>
+
+        <!-- Personnel Section (Team Preview) -->
+        <section class="about-section" id="personnel">
+            <div class="section-header">
+                <h2 data-en="Our Team" data-fr="Notre Équipe">Our Team</h2>
+                <p class="lang-content active">At City Institute of Higher Learning (C-IHL), we are proud of our dedicated and diverse team of professionals at the core of our success.</p>
+                <p class="lang-content">À l'Institut Supérieur de la Ville (C-IHL), nous sommes fiers de notre équipe dévouée et diversifiée de professionnels au cœur de notre succès.</p>
+            </div>
+
+            <div class="team-preview">
+                <div class="team-grid">
+                    <!-- Team Member 1 -->
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dieu Hack-Polay">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dieu Hack-Polay, PhD</h3>
+                            <p class="team-role" data-en="Founder" data-fr="Fondateur">Founder</p>
+                            <p class="team-email">dhackpolay@city-ihl.ca</p>
+                            <a href="personnel.html#dieu" class="btn-secondary" data-en="View Bio" data-fr="Voir Bio">View Bio</a>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Appiah-Kubi Clement">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Dr. Appiah-Kubi Clement</h3>
+                            <p class="team-role" data-en="Director of School of Social Science and Research" data-fr="Directeur de l'École des Sciences Sociales et de la Recherche">Director of School of Social Science and Research</p>
+                            <p class="team-email">appiah-kubi@city-ihl.ca</p>
+                            <a href="personnel.html#clement" class="btn-secondary" data-en="View Bio" data-fr="Voir Bio">View Bio</a>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chunming Tai">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Chunming Tai, PhD</h3>
+                            <p class="team-role" data-en="Associate Professor and Education Consultant" data-fr="Professeur Associé et Consultant en Éducation">Associate Professor and Education Consultant</p>
+                            <p class="team-email">cmtai@city-ihl.ca</p>
+                            <a href="personnel.html#tai" class="btn-secondary" data-en="View Bio" data-fr="Voir Bio">View Bio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="personnel.html" class="btn-primary" data-en="View Full Team Directory" data-fr="Voir l'Annuaire Complet de l'Équipe">View Full Team Directory</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Section -->
+        <section class="about-section" id="career">
+            <div class="section-header">
+                <h2 data-en="Career Opportunities" data-fr="Opportunités de Carrière">Career Opportunities</h2>
+                <p class="lang-content active">Join our dynamic team and contribute to shaping the future of education and research.</p>
+                <p class="lang-content">Rejoignez notre équipe dynamique et contribuez à façonner l'avenir de l'éducation et de la recherche.</p>
+            </div>
+
+            <div class="career-grid">
+                <div class="career-card">
+                    <span class="career-category" data-en="Academic" data-fr="Académique">Academic</span>
+                    <h3 data-en="Faculty Positions" data-fr="Postes de Faculté">Faculty Positions</h3>
+                    <p class="lang-content active">We are seeking passionate educators and researchers to join our faculty across various disciplines.</p>
+                    <p class="lang-content">Nous recherchons des éducateurs et chercheurs passionnés pour rejoindre notre faculté dans diverses disciplines.</p>
+                    <div style="margin-top: 25px;">
+                        <a href="career.html#faculty" class="btn-primary" data-en="View Openings" data-fr="Voir les Postes">View Openings</a>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <span class="career-category" data-en="Administrative" data-fr="Administratif">Administrative</span>
+                    <h3 data-en="Staff Positions" data-fr="Postes de Personnel">Staff Positions</h3>
+                    <p class="lang-content active">Join our administrative team and help support our mission of educational excellence.</p>
+                    <p class="lang-content">Rejoignez notre équipe administrative et aidez à soutenir notre mission d'excellence éducative.</p>
+                    <div style="margin-top: 25px;">
+                        <a href="career.html#staff" class="btn-primary" data-en="View Openings" data-fr="Voir les Postes">View Openings</a>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <span class="career-category" data-en="Research" data-fr="Recherche">Research</span>
+                    <h3 data-en="Research Positions" data-fr="Postes de Recherche">Research Positions</h3>
+                    <p class="lang-content active">Opportunities for researchers at various levels to contribute to groundbreaking projects.</p>
+                    <p class="lang-content">Opportunités pour les chercheurs à différents niveaux de contribuer à des projets innovants.</p>
+                    <div style="margin-top: 25px;">
+                        <a href="career.html#research" class="btn-primary" data-en="View Openings" data-fr="Voir les Postes">View Openings</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="career.html" class="btn-primary" data-en="View All Career Opportunities" data-fr="Voir Toutes les Opportunités de Carrière">View All Career Opportunities</a>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="about-section" id="gallery">
+            <div class="section-header">
+                <h2 data-en="School Gallery" data-fr="Galerie de l'École">School Gallery</h2>
+                <p class="lang-content active">A glimpse into life at City Institute of Higher Learning.</p>
+                <p class="lang-content">Un aperçu de la vie à l'Institut Supérieur de la Ville.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Campus Life">
+                    <div class="gallery-overlay">
+                        <h3 data-en="Campus Life" data-fr="Vie sur le Campus">Campus Life</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classrooms">
+                    <div class="gallery-overlay">
+                        <h3 data-en="Modern Classrooms" data-fr="Salles de Classe Modernes">Modern Classrooms</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Research Labs">
+                    <div class="gallery-overlay">
+                        <h3 data-en="Research Facilities" data-fr="Installations de Recherche">Research Facilities</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Events">
+                    <div class="gallery-overlay">
+                        <h3 data-en="Campus Events" data-fr="Événements sur le Campus">Campus Events</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Library">
+                    <div class="gallery-overlay">
+                        <h3 data-en="Learning Resources" data-fr="Ressources d'Apprentissage">Learning Resources</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student Activities">
+                    <div class="gallery-overlay">
+                        <h3 data-en="Student Activities" data-fr="Activités Étudiantes">Student Activities</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="gallery.html" class="btn-primary" data-en="View Full Gallery" data-fr="Voir la Galerie Complète">View Full Gallery</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-en="City Institute of Higher Learning" data-fr="Institut Supérieur de la Ville">City Institute of Higher Learning</h3>
+                    <p data-en="Advanced research-focused education institute in New Brunswick, Canada." data-fr="Institut d'éducation axé sur la recherche avancée au Nouveau-Brunswick, Canada.">Advanced research-focused education institute in New Brunswick, Canada.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-en="Programmes" data-fr="Programmes">Programmes</h3>
+                    <ul class="footer-links">
+                        <li><a href="programs.html" data-en="Academic Diplomas" data-fr="Diplômes Académiques">Academic Diplomas</a></li>
+                        <li><a href="programs.html" data-en="Executive Education" data-fr="Éducation Exécutive">Executive Education</a></li>
+                        <li><a href="programs.html" data-en="Community Programmes" data-fr="Programmes Communautaires">Community Programmes</a></li>
+                        <li><a href="programs.html" data-en="Consulting Services" data-fr="Services de Conseil">Consulting Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-en="Quick Links" data-fr="Liens Rapides">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html" data-en="About" data-fr="À propos">About</a></li>
+                        <li><a href="#" data-en="Student Services" data-fr="Services aux Étudiants">Student Services</a></li>
+                        <li><a href="#" data-en="Contact" data-fr="Contact">Contact</a></li>
+                        <li><a href="#" data-en="Terms & Conditions" data-fr="Conditions d'Utilisation">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-en="Contact" data-fr="Contact">Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+15063882833"><i class="fas fa-phone"></i> +1 506 388 2833</a></li>
+                        <li><a href="mailto:admin@city-ihl.ca"><i class="fas fa-envelope"></i> admin@city-ihl.ca</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Moncton, New Brunswick</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 City Institute of Higher Learning. <span data-en="All rights reserved." data-fr="Tous droits réservés.">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle Functionality
+        const langEnBtn = document.getElementById('langEn');
+        const langFrBtn = document.getElementById('langFr');
+        const langContents = document.querySelectorAll('.lang-content');
+        const bilingualElements = document.querySelectorAll('[data-en]');
+
+        function switchLanguage(lang) {
+            // Update toggle buttons
+            langEnBtn.classList.toggle('active', lang === 'en');
+            langFrBtn.classList.toggle('active', lang === 'fr');
+            
+            // Show/hide language-specific content
+            langContents.forEach(el => {
+                el.classList.toggle('active', 
+                    (lang === 'en' && el.id.includes('En')) || 
+                    (lang === 'fr' && el.id.includes('Fr')) ||
+                    (!el.id && lang === 'en')
+                );
+            });
+            
+            // Update bilingual text
+            bilingualElements.forEach(el => {
+                if (el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'SPAN' || el.tagName === 'P' || el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3' || el.tagName === 'H4' || el.tagName === 'DIV') {
+                    el.textContent = el.getAttribute(`data-${lang}`);
+                }
+            });
+        }
+
+        langEnBtn.addEventListener('click', () => switchLanguage('en'));
+        langFrBtn.addEventListener('click', () => switchLanguage('fr'));
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // About Tabs Functionality
+        const aboutTabs = document.querySelectorAll('.about-tab');
+        const aboutSections = document.querySelectorAll('.about-section');
+
+        aboutTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                aboutTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding section
+                aboutSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === tabId) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Gallery Modal (simplified - would need more code for full modal)
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // In a real implementation, this would open a modal with the full image
+                // For now, just log to console
+                console.log('Gallery item clicked - would open modal in full implementation');
+            });
+        });
+    </script>
+</body>
+</html>

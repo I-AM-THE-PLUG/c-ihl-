@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Higher Learning Diploma in International Management - City Institute of Higher Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables - Same as other pages */
+        :root {
+            --bg-start: #F9EDE4;
+            --bg-mid: #E7B7A5;
+            --bg-end: #C25A47;
+            --accent: #D67A63;
+            --nav-height: 72px;
+            --card-radius: 14px;
+            --glass: rgba(255,255,255,0.2);
+            --max-width: 1200px;
+            --text-dark: #0A1A2A;
+            --green-dark: #0F3D2E;
+            --section-spacing: 80px;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --shadow: 0 10px 30px rgba(166, 92, 74, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg-start);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 92%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 5px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background: var(--white);
+            color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(166, 92, 74, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--bg-end));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--green-dark), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .apply-btn {
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(214, 122, 99, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214, 122, 99, 0.4);
+        }
+
+        /* Program Hero */
+        .program-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 100%);
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 40px;
+        }
+
+        .program-badge {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .program-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--green-dark), var(--bg-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .program-description {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+
+        .program-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(214, 122, 99, 0.1), rgba(194, 90, 71, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: var(--green-dark);
+            margin-bottom: 5px;
+        }
+
+        /* Program Content */
+        .program-content {
+            padding: var(--section-spacing) 0;
+            background: var(--white);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        .main-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .main-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin: 35px 0 20px;
+        }
+
+        .main-content p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .main-content ul {
+            margin-left: 25px;
+            margin-bottom: 25px;
+        }
+
+        .main-content li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        .main-content li:before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(214, 122, 99, 0.05);
+            border-radius: var(--card-radius);
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-box h4 {
+            color: var(--green-dark);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: calc(var(--nav-height) + 40px);
+        }
+
+        .quick-info {
+            background: var(--light-gray);
+            border-radius: var(--card-radius);
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-info h3 {
+            font-size: 1.4rem;
+            color: var(--green-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(214, 122, 99, 0.1);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            text-align: right;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(to right, var(--accent), var(--bg-end));
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(214, 122, 99, 0.3);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(214, 122, 99, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--green-dark);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(214, 122, 99, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--green-dark);
+            color: white;
+            padding-top: 70px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--bg-mid);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 25px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .program-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .program-meta {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .program-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .program-title {
+                font-size: 2rem;
+            }
+            
+            .main-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .main-content h3 {
+                font-size: 1.3rem;
+            }
+            
+            .program-meta {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .meta-item {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lang-toggle {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+            
+            .quick-info {
+                padding: 25px;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .info-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" id="langEn">EN</button>
+        <button class="lang-btn" id="langFr">FR</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="logo-icon">C</div>
+                    <div class="logo-text">CityIHL</div>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html" data-en="Home" data-fr="Accueil">Home</a></li>
+                <li><a href="../about.html" data-en="About" data-fr="À propos">About</a></li>
+                <li><a href="../programs.html" class="active" data-en="Programs" data-fr="Programmes">Programs</a></li>
+                <li><a href="../research.html" data-en="Research" data-fr="Recherche">Research</a></li>
+                <li><a href="../events.html" data-en="Events" data-fr="Événements">Events</a></li>
+                <li><a href="../contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
+                <li><a href="../apply.html" class="apply-btn" data-en="Apply Now" data-fr="Postuler">Apply Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Program Hero -->
+    <section class="program-hero">
+        <div class="container">
+            <div class="program-badge" data-en="1 Year • Advanced Diploma" data-fr="1 An • Diplôme Avancé">1 Year • Advanced Diploma</div>
+            <h1 class="program-title" data-en="Higher Learning Diploma in International Management" data-fr="Diplôme d'Études Supérieures en Management International">Higher Learning Diploma in International Management</h1>
+            <p class="program-description" data-en="For applicants with managerial experience, focusing on global business management with significant research component." data-fr="Pour les candidats ayant une expérience managériale, se concentrant sur la gestion des affaires internationales avec une composante de recherche significative.">For applicants with managerial experience, focusing on global business management with significant research component.</p>
+            
+            <div class="program-meta">
+                <div class="meta-item">
+                    <div class="meta-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div class="meta-label" data-en="Duration" data-fr="Durée">Duration</div>
+                    <div data-en="1 Year" data-fr="1 An">1 Year</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div class="meta-label" data-en="Format" data-fr="Format">Format</div>
+                    <div data-en="On-campus / Virtual" data-fr="Sur campus / Virtuel">On-campus / Virtual</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="meta-label" data-en="Language" data-fr="Langue">Language</div>
+                    <div data-en="English" data-fr="Anglais">English</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="meta-label" data-en="Start Dates" data-fr="Dates de Début">Start Dates</div>
+                    <div data-en="January, September" data-fr="Janvier, Septembre">January, September</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Content -->
+    <section class="program-content">
+        <div class="container">
+            <div class="content-grid">
+                <div class="main-content">
+                    <h2 data-en="Program Overview" data-fr="Aperçu du Programme">Program Overview</h2>
+                    <p data-en="The Higher Learning Diploma in International Management is designed for experienced managers seeking to enhance their global business capabilities. This advanced programme combines rigorous academic study with practical research components to develop strategic thinking in international business contexts." data-fr="Le Diplôme d'Études Supérieures en Management International est conçu pour les gestionnaires expérimentés souhaitant améliorer leurs capacités en affaires internationales. Ce programme avancé combine des études académiques rigoureuses avec des composantes de recherche pratiques pour développer une réflexion stratégique dans les contextes d'affaires internationales.">The Higher Learning Diploma in International Management is designed for experienced managers seeking to enhance their global business capabilities. This advanced programme combines rigorous academic study with practical research components to develop strategic thinking in international business contexts.</p>
+                    
+                    <p data-en="Participants will explore complex global business environments, cross-cultural management challenges, and international strategic planning. The programme emphasizes research skills and analytical thinking to prepare managers for leadership roles in multinational organizations." data-fr="Les participants exploreront des environnements d'affaires mondiaux complexes, les défis de gestion interculturelle et la planification stratégique internationale. Le programme met l'accent sur les compétences en recherche et la pensée analytique pour préparer les gestionnaires à des rôles de leadership dans les organisations multinationales.">Participants will explore complex global business environments, cross-cultural management challenges, and international strategic planning. The programme emphasizes research skills and analytical thinking to prepare managers for leadership roles in multinational organizations.</p>
+                    
+                    <div class="info-box">
+                        <h4 data-en="Program Features" data-fr="Caractéristiques du Programme">Program Features</h4>
+                        <ul>
+                            <li data-en="Research-focused curriculum with academic rigor" data-fr="Curriculum axé sur la recherche avec rigueur académique">Research-focused curriculum with academic rigor</li>
+                            <li data-en="Case studies from global business scenarios" data-fr="Études de cas de scénarios d'affaires mondiaux">Case studies from global business scenarios</li>
+                            <li data-en="International business simulations" data-fr="Simulations d'affaires internationales">International business simulations</li>
+                            <li data-en="Networking with global business professionals" data-fr="Réseautage avec des professionnels des affaires mondiaux">Networking with global business professionals</li>
+                            <li data-en="Access to international business databases" data-fr="Accès aux bases de données d'affaires internationales">Access to international business databases</li>
+                            <li data-en="Supervision by experienced international business faculty" data-fr="Encadrement par un corps professoral expérimenté en affaires internationales">Supervision by experienced international business faculty</li>
+                        </ul>
+                    </div>
+                    
+                    <h3 data-en="Programme Curriculum" data-fr="Curriculum du Programme">Programme Curriculum</h3>
+                    <ul>
+                        <li data-en="Global Strategic Management" data-fr="Gestion Stratégique Mondiale">Global Strategic Management</li>
+                        <li data-en="International Business Environment" data-fr="Environnement des Affaires Internationales">International Business Environment</li>
+                        <li data-en="Cross-Cultural Management and Leadership" data-fr="Gestion et Leadership Interculturels">Cross-Cultural Management and Leadership</li>
+                        <li data-en="Global Marketing Strategy" data-fr="Stratégie de Marketing Mondial">Global Marketing Strategy</li>
+                        <li data-en="International Finance and Risk Management" data-fr="Finance Internationale et Gestion des Risques">International Finance and Risk Management</li>
+                        <li data-en="Global Supply Chain and Operations" data-fr="Chaîne d'Approvisionnement et Opérations Mondiales">Global Supply Chain and Operations</li>
+                        <li data-en="International Human Resource Management" data-fr="Gestion des Ressources Humaines Internationales">International Human Resource Management</li>
+                        <li data-en="Research Methods in International Business" data-fr="Méthodes de Recherche en Affaires Internationales">Research Methods in International Business</li>
+                        <li data-en="Emerging Markets and Global Economics" data-fr="Marchés Émergents et Économie Mondiale">Emerging Markets and Global Economics</li>
+                        <li data-en="International Business Law and Ethics" data-fr="Droit et Éthique des Affaires Internationales">International Business Law and Ethics</li>
+                    </ul>
+                    
+                    <h3 data-en="Research Component" data-fr="Composante de Recherche">Research Component</h3>
+                    <p data-en="This programme includes a significant research component where students undertake:" data-fr="Ce programme comprend une composante de recherche significative où les étudiants entreprennent :">This programme includes a significant research component where students undertake:</p>
+                    <ul>
+                        <li data-en="Comprehensive literature review in international management" data-fr="Revue de littérature complète en management international">Comprehensive literature review in international management</li>
+                        <li data-en="Research proposal development" data-fr="Développement d'une proposition de recherche">Research proposal development</li>
+                        <li data-en="Primary or secondary data collection and analysis" data-fr="Collecte et analyse de données primaires ou secondaires">Primary or secondary data collection and analysis</li>
+                        <li data-en="15,000-word research dissertation" data-fr="Dissertation de recherche de 15 000 mots">15,000-word research dissertation</li>
+                        <li data-en="Research presentation and defense" data-fr="Présentation et défense de la recherche">Research presentation and defense</li>
+                    </ul>
+                    
+                    <h3 data-en="Career Opportunities" data-fr="Opportunités de Carrière">Career Opportunities</h3>
+                    <p data-en="Graduates are prepared for senior international roles including:" data-fr="Les diplômés sont préparés pour des rôles internationaux supérieurs, notamment :">Graduates are prepared for senior international roles including:</p>
+                    <ul>
+                        <li data-en="International Business Manager" data-fr="Gestionnaire d'Affaires Internationales">International Business Manager</li>
+                        <li data-en="Global Strategy Director" data-fr="Directeur de Stratégie Mondiale">Global Strategy Director</li>
+                        <li data-en="International Operations Manager" data-fr="Gestionnaire des Opérations Internationales">International Operations Manager</li>
+                        <li data-en="Cross-Cultural Consultant" data-fr="Consultant Interculturel">Cross-Cultural Consultant</li>
+                        <li data-en="International Marketing Manager" data-fr="Gestionnaire de Marketing International">International Marketing Manager</li>
+                        <li data-en="Global Business Development Manager" data-fr="Gestionnaire du Développement des Affaires Mondiales">Global Business Development Manager</li>
+                        <li data-en="Multinational Corporation Executive" data-fr="Cadre de Société Multinationale">Multinational Corporation Executive</li>
+                        <li data-en="International Trade Specialist" data-fr="Spécialiste du Commerce International">International Trade Specialist</li>
+                    </ul>
+                    
+                    <h3 data-en="Entry Requirements" data-fr="Conditions d'Admission">Entry Requirements</h3>
+                    <p data-en="Bachelor's degree and minimum 5 years of managerial experience. Demonstrated interest in international business. Strong analytical and research capabilities. International work experience preferred but not required." data-fr="Diplôme de baccalauréat et minimum 5 ans d'expérience en gestion. Intérêt démontré pour les affaires internationales. Fortes capacités analytiques et de recherche. Expérience de travail internationale préférée mais non requise.">Bachelor's degree and minimum 5 years of managerial experience. Demonstrated interest in international business. Strong analytical and research capabilities. International work experience preferred but not required.</p>
+                    
+                    <h3 data-en="Assessment" data-fr="Évaluation">Assessment</h3>
+                    <p data-en="Includes research papers, case analyses, strategic business plans, comprehensive research dissertation, and oral defense." data-fr="Comprend des documents de recherche, des analyses de cas, des plans d'affaires stratégiques, une dissertation de recherche complète et une défense orale.">Includes research papers, case analyses, strategic business plans, comprehensive research dissertation, and oral defense.</p>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="quick-info">
+                        <h3 data-en="Quick Facts" data-fr="Faits Rapides">Quick Facts</h3>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Program Length" data-fr="Durée du Programme">Program Length</div>
+                            <div class="info-value" data-en="1 year" data-fr="1 an">1 year</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Study Mode" data-fr="Mode d'Étude">Study Mode</div>
+                            <div class="info-value" data-en="Full-time / Part-time" data-fr="Temps plein / Temps partiel">Full-time / Part-time</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Start Dates" data-fr="Dates de Début">Start Dates</div>
+                            <div class="info-value" data-en="January, September" data-fr="Janvier, Septembre">January, September</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Assessment" data-fr="Évaluation">Assessment</div>
+                            <div class="info-value" data-en="Research papers, dissertation, defense" data-fr="Documents de recherche, dissertation, défense">Research papers, dissertation, defense</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Research Focus" data-fr="Focus de Recherche">Research Focus</div>
+                            <div class="info-value" data-en="15,000-word dissertation required" data-fr="Dissertation de 15 000 mots requise">15,000-word dissertation required</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Language" data-fr="Langue">Language</div>
+                            <div class="info-value" data-en="English" data-fr="Anglais">English</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label" data-en="Format" data-fr="Format">Format</div>
+                            <div class="info-value" data-en="On-campus / Virtual" data-fr="Sur campus / Virtuel">On-campus / Virtual</div>
+                        </div>
+                    </div>
+                    
+                    <a href="mailto:admin@city-ihl.ca?subject=Application for HLD in International Management" class="btn-primary" data-en="Apply Now" data-fr="Postuler">Apply Now</a>
+                    <a href="../programs.html" class="btn-secondary" data-en="View All Programs" data-fr="Voir Tous les Programmes">View All Programs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-en="City Institute of Higher Learning" data-fr="Institut Supérieur de la Ville">City Institute of Higher Learning</h3>
+                    <p data-en="Advanced research-focused education institute in New Brunswick, Canada." data-fr="Institut d'éducation axé sur la recherche avancée au Nouveau-Brunswick, Canada.">Advanced research-focused education institute in New Brunswick, Canada.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-en="Programmes" data-fr="Programmes">Programmes</h3>
+                    <ul class="footer-links">
+                        <li><a href="../programs.html" data-en="Academic Diplomas" data-fr="Diplômes Académiques">Academic Diplomas</a></li>
+                        <li><a href="../programs.html" data-en="Executive Education" data-fr="Éducation Exécutive">Executive Education</a></li>
+                        <li><a href="../programs.html" data-en="Community Programmes" data-fr="Programmes Communautaires">Community Programmes</a></li>
+                        <li><a href="../programs.html" data-en="All Programmes" data-fr="Tous les Programmes">All Programmes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-en="Quick Links" data-fr="Liens Rapides">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html" data-en="Home" data-fr="Accueil">Home</a></li>
+                        <li><a href="../about.html" data-en="About" data-fr="À propos">About</a></li>
+                        <li><a href="../contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
+                        <li><a href="../apply.html" data-en="Apply Now" data-fr="Postuler">Apply Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-en="Contact" data-fr="Contact">Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+15063882833"><i class="fas fa-phone"></i> +1 506 388 2833</a></li>
+                        <li><a href="mailto:admin@city-ihl.ca"><i class="fas fa-envelope"></i> admin@city-ihl.ca</a></li>
+                        <li><a href="../contact.html"><i class="fas fa-map-marker-alt"></i> Moncton, New Brunswick</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 City Institute of Higher Learning. <span data-en="All rights reserved." data-fr="Tous droits réservés.">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle Functionality
+        const langEnBtn = document.getElementById('langEn');
+        const langFrBtn = document.getElementById('langFr');
+        const bilingualElements = document.querySelectorAll('[data-en]');
+
+        function switchLanguage(lang) {
+            // Update toggle buttons
+            langEnBtn.classList.toggle('active', lang === 'en');
+            langFrBtn.classList.toggle('active', lang === 'fr');
+            
+            // Update bilingual text
+            bilingualElements.forEach(el => {
+                if (el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'SPAN' || el.tagName === 'P' || el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3' || el.tagName === 'H4' || el.tagName === 'DIV' || el.tagName === 'LI') {
+                    el.textContent = el.getAttribute(`data-${lang}`);
+                }
+            });
+            
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('preferredLanguage');
+        if (savedLang) {
+            switchLanguage(savedLang);
+        }
+
+        langEnBtn.addEventListener('click', () => switchLanguage('en'));
+        langFrBtn.addEventListener('click', () => switchLanguage('fr'));
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    </script>
+</body>
+</html>
